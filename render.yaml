@@ -1,0 +1,19 @@
+# Render.com Configuration - إعداد Render
+# هذا الملف يسمح بالنشر التلقائي على Render
+
+services:
+  - type: web
+    name: ai-trading-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python trading_bot.py
+    envVars:
+      - key: BINANCE_API_KEY
+        sync: false
+      - key: BINANCE_SECRET_KEY
+        sync: false
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+    plan: free
